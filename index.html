@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ChooseYours helps you find video games based on your interests, favorite genres, and budget.">
+  <title>Home | ChooseYours</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- main.js is shared by every page, home.js is only for this page -->
+  <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body>
+
+  <!-- === HEADER (same on every page) === -->
+  <header class="site-header">
+    <a class="logo" href="index.html">ChooseYours</a>
+
+    <!-- Hamburger button: only shows on small screens -->
+    <button id="menu-button" class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="browse.html">Browse Games</a></li>
+        <li><a href="quiz.html">Game Quiz</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- === HERO === -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Find Your Next Favorite Game!</h1>
+        <p>Want to start gaming but don't know where to look? Recently finished a game and want a new one that gives you a similar experience? If so, ChooseYours is the place for you. Simply select what categories you want, click "Find My Game," and browse through your curated selection.</p>
+        <div class="button-row">
+          <a class="button" href="browse.html">Find My Game</a>
+          <button id="surprise-button" class="button button-alt" type="button">Surprise Me</button>
+        </div>
+      </div>
+      <img class="hero-image" src="images/hero-game-collage.jpg" alt="Collage of famous video game characters gathered together">
+    </section>
+
+    <!-- === SURPRISE PICK (hidden until "Surprise Me" is clicked) === -->
+    <section id="surprise-result" class="result-card" aria-live="polite" hidden>
+      <img id="surprise-image" src="images/stardew-valley.jpg" alt="">
+      <div>
+        <h2>Your surprise pick: <span id="surprise-title"></span></h2>
+        <ul id="surprise-tags" class="tag-list"></ul>
+        <a id="surprise-link" class="button" href="browse.html" target="_blank" rel="noopener">View Game Details</a>
+      </div>
+    </section>
+
+    <!-- === ABOUT === -->
+    <section class="about">
+      <h2>What is ChooseYours?</h2>
+      <p>ChooseYours is a video game discovery website designed to help people find games based on their interests, preferred genres, and budgets. Visitors can browse games using tags such as #RPG, #Horror, #Cozy, #Multiplayer, #Under20, and more. Give it a try!</p>
+    </section>
+
+    <!-- === POPULAR CATEGORIES: each title goes to Browse Games === -->
+    <section class="categories">
+      <h2>Popular Categories</h2>
+      <ul class="category-grid">
+        <li>
+          <a class="category-tile" href="browse.html">
+            <img src="images/genshin-impact.jpg" alt="Genshin Impact game cover art">
+            <span>#RPG</span>
+          </a>
+        </li>
+        <li>
+          <a class="category-tile" href="browse.html">
+            <img src="images/re4-remake.jpg" alt="Resident Evil 4 remake game cover art">
+            <span>#Horror</span>
+          </a>
+        </li>
+        <li>
+          <a class="category-tile" href="browse.html">
+            <img src="images/stardew-valley.jpg" alt="Stardew Valley game cover art">
+            <span>#Cozy</span>
+          </a>
+        </li>
+        <li>
+          <a class="category-tile" href="browse.html">
+            <img src="images/reanimal.jpg" alt="REANIMAL game cover art">
+            <span>#Multiplayer</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- === FOOTER (same on every page) === -->
+  <footer class="site-footer">
+    <a class="logo" href="index.html">ChooseYours</a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="browse.html">Browse Games</a></li>
+        <li><a href="quiz.html">Game Quiz</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 ChooseYours</p>
+  </footer>
+
+</body>
+</html>

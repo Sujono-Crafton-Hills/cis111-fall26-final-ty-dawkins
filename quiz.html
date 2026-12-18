@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Answer three quick questions and ChooseYours will recommend a game for you.">
+  <title>Game Quiz | ChooseYours</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- main.js is shared by every page, quiz.js is only for this page -->
+  <script src="js/main.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+</head>
+<body>
+
+  <!-- === HEADER (same on every page) === -->
+  <header class="site-header">
+    <a class="logo" href="index.html">ChooseYours</a>
+
+    <!-- Hamburger button: only shows on small screens -->
+    <button id="menu-button" class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="browse.html">Browse Games</a></li>
+        <li><a href="quiz.html" aria-current="page">Game Quiz</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- === QUIZ === -->
+    <section id="quiz-section" class="quiz">
+      <div class="quiz-text">
+        <h1>Let's Find Your Next Game!</h1>
+        <p>Answer a few questions and we'll recommend a game for you.</p>
+
+        <form id="quiz-form">
+          <label for="type">1. What type of game are you in the mood for?</label>
+          <select id="type">
+            <option value="">Choose one...</option>
+            <option value="adventure">Adventure / Exploration</option>
+            <option value="horror">Horror / Survival</option>
+            <option value="rpg">RPG / Fantasy</option>
+            <option value="simulation">Simulation / Cozy</option>
+          </select>
+
+          <label for="budget">2. What's your preferred budget?</label>
+          <select id="budget">
+            <option value="">Choose one...</option>
+            <option value="free">Free</option>
+            <option value="under20">Under $20</option>
+            <option value="20to40">$20-$40</option>
+            <option value="any">No budget limit</option>
+          </select>
+
+          <label for="players">3. How do you prefer to play?</label>
+          <select id="players">
+            <option value="">Choose one...</option>
+            <option value="single">Single-player</option>
+            <option value="multi">Multiplayer / Co-op</option>
+            <option value="either">Either is fine</option>
+          </select>
+
+          <!-- Shows only if a question is left blank -->
+          <p id="quiz-error" class="error" role="alert" hidden>Please answer all 3 questions.</p>
+
+          <button class="button" type="submit">Find My Game</button>
+        </form>
+      </div>
+      <img class="quiz-image" src="images/quiz-controller.svg" alt="Colorful game controller surrounded by stars">
+    </section>
+
+    <!-- === QUIZ RESULT: hidden until the quiz is submitted === -->
+    <section id="quiz-result" class="result-card" hidden>
+      <img id="result-image" src="images/stardew-valley.jpg" alt="">
+      <div>
+        <h2>We recommend: <span id="result-title"></span></h2>
+        <ul id="result-tags" class="tag-list"></ul>
+        <p id="result-description"></p>
+        <div class="button-row">
+          <a id="result-link" class="button" href="browse.html" target="_blank" rel="noopener">Buy Here</a>
+          <button id="again-button" class="button button-alt" type="button">Take Quiz Again</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- === FOOTER (same on every page) === -->
+  <footer class="site-footer">
+    <a class="logo" href="index.html">ChooseYours</a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="browse.html">Browse Games</a></li>
+        <li><a href="quiz.html">Game Quiz</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 ChooseYours</p>
+  </footer>
+
+</body>
+</html>

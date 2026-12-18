@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse the ChooseYours game collection by genre, play style, or price.">
+  <title>Browse Games | ChooseYours</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- main.js is shared by every page, browse.js is for this page only -->
+  <script src="js/main.js" defer></script>
+  <script src="js/browse.js" defer></script>
+</head>
+<body>
+
+  <!-- === HEADER (same on every page) === -->
+  <header class="site-header">
+    <a class="logo" href="index.html">ChooseYours</a>
+
+    <!-- Hamburger button: only shows on small screens -->
+    <button id="menu-button" class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="browse.html" aria-current="page">Browse Games</a></li>
+        <li><a href="quiz.html">Game Quiz</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- === PAGE INTRO + FILTERS === -->
+    <section class="page-intro">
+      <h1>Explore Games</h1>
+      <p>Browse our collection and find something that matches your interests.</p>
+
+      <div class="toolbar">
+        <label for="filter">Sort by:</label>
+        <select id="filter">
+          <option value="all">All Games</option>
+          <optgroup label="Genre">
+            <option value="Action">Action</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Horror">Horror</option>
+            <option value="Platformer">Platformer</option>
+            <option value="RPG">RPG</option>
+            <option value="Simulation">Simulation</option>
+          </optgroup>
+          <optgroup label="Play style">
+            <option value="Cozy">Cozy</option>
+            <option value="Multiplayer">Multiplayer</option>
+            <option value="SinglePlayer">Single-player</option>
+            <option value="StoryRich">Story rich</option>
+          </optgroup>
+          <optgroup label="Price">
+            <option value="price-free">Free</option>
+            <option value="price-under20">Under $20</option>
+            <option value="price-20to40">$20-$40</option>
+            <option value="price-over40">Over $40</option>
+          </optgroup>
+        </select>
+        <button id="random-button" class="button button-alt" type="button">Random Game</button>
+      </div>
+    </section>
+
+    <!-- === GAME CARDS: browse.js builds these from the game list in main.js === -->
+    <section class="games">
+      <h2 id="game-count" aria-live="polite">All Games</h2>
+      <div id="game-grid" class="game-grid"></div>
+    </section>
+
+    <!-- === GAME DETAILS POP-UP: opens when a game is clicked === -->
+    <dialog id="game-popup" class="popup" aria-labelledby="popup-title">
+      <button id="popup-close" class="popup-close" type="button" aria-label="Close details">&times;</button>
+      <img id="popup-image" src="images/stardew-valley.jpg" alt="">
+      <div class="popup-text">
+        <h2 id="popup-title">Game details</h2>
+        <ul id="popup-tags" class="tag-list"></ul>
+        <p id="popup-description"></p>
+        <a id="popup-link" class="button" href="browse.html" target="_blank" rel="noopener">Buy Here</a>
+      </div>
+    </dialog>
+
+  </main>
+
+  <!-- === FOOTER (same on every page) === -->
+  <footer class="site-footer">
+    <a class="logo" href="index.html">ChooseYours</a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="browse.html">Browse Games</a></li>
+        <li><a href="quiz.html">Game Quiz</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 ChooseYours</p>
+  </footer>
+
+</body>
+</html>
